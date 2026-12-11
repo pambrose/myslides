@@ -73,8 +73,8 @@ object C {
             img { width = "250px"; src = "images/c/CProgrammingLanguage.jpg" }
           }
           a {
-            href = "https://pambrose.github.io/myslides/c.html"
-            +"https://pambrose.github.io/myslides/c.html"
+            href = "https://slides.pambrose.com/c.html"
+            +"https://slides.pambrose.com/c.html"
           }
         }
       }

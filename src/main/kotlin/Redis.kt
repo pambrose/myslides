@@ -118,8 +118,8 @@ object Redis {
             img { width = "250px"; src = "images/redis/redis.png" }
           }
           a {
-            href = "https://pambrose.github.io/myslides/redis.html"
-            +"https://pambrose.github.io/myslides/redis.html"
+            href = "https://slides.pambrose.com/redis.html"
+            +"https://slides.pambrose.com/redis.html"
           }
         }
       }

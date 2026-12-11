@@ -62,8 +62,8 @@ object Functional {
             width = "100%"
           }
           a {
-            href = "https://pambrose.github.io/myslides/functional.html"
-            +"https://pambrose.github.io/myslides/functional.html"
+            href = "https://slides.pambrose.com/functional.html"
+            +"https://slides.pambrose.com/functional.html"
           }
         }
       }

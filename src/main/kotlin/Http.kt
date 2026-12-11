@@ -81,7 +81,7 @@ object Http {
           ![upload-image](images/http/rest-http.png)
 
           ## HTTP and REST Basics
-          https://pambrose.github.io/myslides
+          https://slides.pambrose.com
           """
         }
       }

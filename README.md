@@ -6,15 +6,20 @@ and Unix.
 
 ## Hosted
 
-- GitHub Pages: <https://pambrose.github.io/myslides>
-- Netlify: <https://pambrose-slides.netlify.app>
+The decks are published with GitHub Pages at <https://slides.pambrose.com>,
+served directly from `docs/` on `master` — pushing a regenerated `docs/` is the
+whole deploy. The custom domain comes from `docs/CNAME` plus a DNS-only
+`slides` CNAME record pointing at `pambrose.github.io`; the old
+`https://pambrose.github.io/myslides` address redirects to it.
 
 ## Layout
 
 - `src/main/kotlin/` — presentation sources. `Slides.kt` is the entry point;
   each topic deck lives in its own file (`C.kt`, `Docker.kt`, `Dsl.kt`,
   `Functional.kt`, `Http.kt`, `Redis.kt`, `Unix.kt`).
-- `docs/` — generated static site published to GitHub Pages / Netlify.
+- `docs/` — generated static site published to GitHub Pages. Its `CNAME`
+  sets the custom domain, and its `.nojekyll` turns off Pages' Jekyll
+  processing; both only work there, at the root of the publishing source.
 - `c-basics/` — companion C source files for the C-fundamentals deck
   (independent git repo, see its own README).
 - `dsl-demo/` — companion Kotlin sources for the DSL deck (independent git
@@ -79,12 +84,19 @@ run — their playground slides read the companion sources from `c-basics/`,
 fall back to GitHub raw URLs, so a deployed deck needs none of those
 directories present.
 
-## Publishing under a subpath
+## Keep paths relative
 
-The site is served from `https://pambrose.github.io/myslides`, not from a
-domain root, so **no path may start with `/`** — a leading slash resolves
-against the GitHub account root and misses. Every deck sits flat at the output
-root (`c.html`, `docker.html`, …), so no deck needs a `../` prefix.
+The site is served from the root of `https://slides.pambrose.com`, but
+**no path may start with `/`** all the same. Without `docs/CNAME`, Pages
+serves the same files under `https://pambrose.github.io/myslides`, where a
+leading slash resolves against the GitHub account root and misses; relative
+paths work at either address. Every deck sits flat at the output root
+(`c.html`, `docker.html`, …), so no deck needs a `../` prefix.
+
+Each deck's title slide prints its own public URL
+(`https://slides.pambrose.com/<deck>.html`; the HTTP deck shows the bare
+domain). Those are absolute on purpose, so a change of domain means editing
+them in the seven topic-deck sources as well as `docs/CNAME`.
 
 As of kslides 1.4.0 the library resolves *asset* paths against the output root
 for you — `logo(...)`, `topLeftSvgSrc` / `topRightSvgSrc`, slide background
@@ -96,8 +108,8 @@ emitted verbatim, so those are yours to keep relative.
 
 The reveal.js JS/CSS bundle lives inside the `kslides-core` JAR at the
 classpath path `revealjs/**`. The generated `docs/*.html` files reference
-those assets at `revealjs/...`, so for the static site (GitHub Pages /
-Netlify) to load them they have to exist on disk under `docs/revealjs/`.
+those assets at `revealjs/...`, so for the static site on GitHub Pages to
+load them they have to exist on disk under `docs/revealjs/`.
 
 The `syncRevealJs` Gradle task (defined in `build.gradle.kts`) unpacks them
 out of the JAR into `docs/revealjs/`:
@@ -121,8 +133,7 @@ committed so GitHub Pages can serve them without a build step.
 
 Both the published static site and the HTTP-served presentations need the same
 images and favicon. Rather than maintain two copies, `docs/` is the single
-source of truth — it is committed and served directly by GitHub Pages /
-Netlify.
+source of truth — it is committed and served directly by GitHub Pages.
 
 When the project is built, `tasks.processResources` (in `build.gradle.kts`)
 copies `docs/images/` to `public/images/` and `docs/favicon.ico` to `public/`

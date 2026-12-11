@@ -37,8 +37,8 @@ object Unix {
             img { width = "400px"; src = "images/unix/att-unix-pc-3b1.jpg" }
           }
           a {
-            href = "https://pambrose.github.io/myslides/unix.html"
-            +"https://pambrose.github.io/myslides/unix.html"
+            href = "https://slides.pambrose.com/unix.html"
+            +"https://slides.pambrose.com/unix.html"
           }
         }
       }

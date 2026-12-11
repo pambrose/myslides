@@ -83,8 +83,8 @@ object Dsl {
             width = "250px"
           }
           a {
-            href = "https://pambrose.github.io/myslides/dsl.html"
-            +"https://pambrose.github.io/myslides/dsl.html"
+            href = "https://slides.pambrose.com/dsl.html"
+            +"https://slides.pambrose.com/dsl.html"
           }
         }
       }

@@ -16,10 +16,16 @@ This file starts at 1.4.1. Earlier history lives in `git log`.
 ### Changed
 
 - kslides 1.5.1 → **1.5.2**, a maintenance release with no behavior or API changes. Its reveal.js distribution is identical to the committed `docs/revealjs/`, so `make sync-revealjs` has nothing to do.
+- The decks moved to their own domain, **<https://slides.pambrose.com>**. `docs/CNAME` sets it as the GitHub Pages custom domain, and the old `https://pambrose.github.io/myslides` URLs redirect to the matching page there. The URL each topic deck prints on its title slide changed to match, in the Kotlin sources and the committed `docs/*.html`.
 - The Gradle wrapper 9.8.1 → **9.9.1** (`gradle-wrapper.properties`, `gradle-wrapper.jar`): Dependabot's 9.8.2 (#16), then `make upgrade-wrapper GRADLE_VERSION=9.9.1`. The ben-manes versions plugin 0.66.0 → **0.67.0** (#16). The build stays warning-free, and `make versions` and `make versions-all` both work on 0.67.0.
+
+### Removed
+
+- Netlify publishing. GitHub Pages, which already served the same `docs/` from `master`, is now the only host for the static decks. `netlify.toml` is gone, and so are the Netlify links in `README.md`, `CLAUDE.md` and `llms.txt`. The old `pambrose-slides.netlify.app` address stops working once the Netlify site is deleted.
 
 ### Fixed
 
+- `.nojekyll` moved from the repo root to `docs/`. Pages publishes from `docs/` and only honours the file at the root of the publishing source, so the root copy did nothing: every Pages build ran Jekyll over `docs/`, which, for example, turned `revealjs/css/theme/README.md` into a themed HTML page. No deck depended on it, but any future `_*` file under `docs/` would have been silently dropped. Pages now copies `docs/` as-is.
 - `make stage` (and `make build-all`) failed with `Cannot access output property 'destinationDirectory' of task ':compileKotlin'` whenever `build/` already existed. `stage` depends on both `clean` and `shadowJar`, but nothing ordered `clean` before `shadowJar`'s dependencies, so with parallel execution `clean` could delete `build/classes` while `compileKotlin` was still reading it. Every task now runs after `clean` when both are in the build (`mustRunAfter`, which adds no dependency). Heroku was never affected, because it builds from an empty tree.
 
 ### Documentation

@@ -32,8 +32,8 @@ object Docker {
             src = "images/docker/docker.png"
           }
           a {
-            href = "https://pambrose.github.io/myslides/docker.html"
-            +"https://pambrose.github.io/myslides/docker.html"
+            href = "https://slides.pambrose.com/docker.html"
+            +"https://slides.pambrose.com/docker.html"
           }
         }
       }

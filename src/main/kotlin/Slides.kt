@@ -20,7 +20,7 @@ fun main() {
     }
 
     output {
-      // Write the presentation html files to /docs for Github Pages or netlify.com
+      // Write the presentation html files to /docs for GitHub Pages
       enableFileSystem = true
 
       // Run locally or on Heroku

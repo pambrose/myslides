@@ -1,10 +1,10 @@
 # myslides
 
-> Paul Ambrose's collection of [kslides](https://github.com/kslides/kslides) presentations — seven topic decks (HTTP, functional programming, Unix, Docker, C, Kotlin DSLs, Redis) plus an index deck. Published to GitHub Pages at <https://pambrose.github.io/myslides> and Netlify at <https://pambrose-slides.netlify.app>, and deployable to Heroku as an uberjar.
+> Paul Ambrose's collection of [kslides](https://github.com/kslides/kslides) presentations — seven topic decks (HTTP, functional programming, Unix, Docker, C, Kotlin DSLs, Redis) plus an index deck. Published to GitHub Pages at <https://slides.pambrose.com> (the old <https://pambrose.github.io/myslides> address redirects there), and deployable to Heroku as an uberjar.
 
 The primary author workflow is running `fun main()` in `src/main/kotlin/Slides.kt` from IntelliJ — not a Gradle task. That one run regenerates every deck into `/docs` and starts the embedded HTTP server, because `output { }` enables `enableFileSystem` and `enableHttp` together. There are no tests; `make build` passes `-xtest`.
 
-Every deck sits flat at the output root (`c.html`, `docker.html`, …), so the deck-depth `../` issues that affect nested decks don't arise here. The site is published under a subpath (`/myslides`), so no link may start with `/` — it would resolve against the GitHub account root. As of kslides 1.4.0, asset paths (logos, corner SVGs, backgrounds, `favicon`, playground/diagram iframes) are resolved by the library against the output root; corner links and paths inside slide content are emitted verbatim.
+Every deck sits flat at the output root (`c.html`, `docker.html`, …), so the deck-depth `../` issues that affect nested decks don't arise here. The site is served from the root of `slides.pambrose.com`, but no link may start with `/`: without `docs/CNAME`, Pages serves the same files under `pambrose.github.io/myslides`, where a leading slash resolves against the GitHub account root. As of kslides 1.4.0, asset paths (logos, corner SVGs, backgrounds, `favicon`, playground/diagram iframes) are resolved by the library against the output root; corner links and paths inside slide content are emitted verbatim.
 
 ## Authoring
 
@@ -26,7 +26,7 @@ Every deck sits flat at the output root (`c.html`, `docker.html`, …), so the d
 - `docs/` is the single source of truth for static assets; `processResources` copies `docs/images/` to `public/images` and `docs/favicon.ico` to `public/` in the resources output, so the HTTP server and the static site serve identical files. There is intentionally no `src/main/resources/public/images/` directory and no second committed favicon.
 - `docs/revealjs/` is unpacked from the `kslides-core` JAR by the `syncRevealJs` `Sync` task, so it mirrors the JAR exactly and hand-added files there are deleted on the next run. It is committed so GitHub Pages can serve it without a build step.
 - kroki diagrams render against a local kroki container at `http://localhost:8000` and are committed under `docs/kroki/`; mermaid output lands in `docs/mermaid/`.
-- [netlify.toml](https://github.com/pambrose/myslides/blob/master/netlify.toml): Points Netlify at `docs/` as the publish base.
+- GitHub Pages serves `docs/` on `master` directly (a branch source, no workflow), so pushing a regenerated `docs/` is the deploy. [docs/CNAME](https://github.com/pambrose/myslides/blob/master/docs/CNAME) sets the custom domain, `slides.pambrose.com`, and each topic deck's title slide hard-codes its public URL on that domain. [docs/.nojekyll](https://github.com/pambrose/myslides/blob/master/docs/.nojekyll) turns off Pages' Jekyll pass; it only takes effect at the root of the publishing source, so it lives in `docs/`, not the repo root.
 - [Procfile](https://github.com/pambrose/myslides/blob/master/Procfile): Heroku process definition; the `web` dyno runs the uberjar.
 
 ## History

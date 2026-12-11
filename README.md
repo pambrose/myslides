@@ -175,9 +175,9 @@ tracked as task inputs, so a plain build can hand back a cached jar.
 
 ## Tooling
 
-- Gradle 9.9.1 (Kotlin DSL), configuration cache enabled. The version is kept
+- Gradle 9.9.4 (Kotlin DSL), configuration cache enabled. The version is kept
   only in `gradle/wrapper/gradle-wrapper.properties`.
-- Kotlin 2.4.21, kslides 1.5.2.
+- Kotlin 2.5.0, kslides 1.5.2.
 - Versions and plugin coordinates live in `gradle/libs.versions.toml`.
 - Shaded fat-jar produced by the Shadow plugin.
 
